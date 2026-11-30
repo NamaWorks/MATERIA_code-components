@@ -1,62 +1,54 @@
-import { render } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { CtaCodeComponent } from './CtaCodeComponent';
 
 describe('CtaCodeComponent', () => {
   it('renders without crashing', () => {
+    render(<CtaCodeComponent />);
+  });
+
+  it('renders the default title', () => {
+    render(<CtaCodeComponent />);
+    expect(screen.getByText('EMPIEZA TU PROYECTO')).toBeInTheDocument();
+  });
+
+  it('renders a custom title', () => {
+    render(<CtaCodeComponent title="CONTACTA AHORA" />);
+    expect(screen.getByText('CONTACTA AHORA')).toBeInTheDocument();
+  });
+
+  it('renders as an anchor with the given href', () => {
+    render(<CtaCodeComponent href="/contacto" />);
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/contacto');
+  });
+
+  it('renders with the dark background', () => {
     const { container } = render(<CtaCodeComponent />);
-    const chars = container.querySelectorAll('.char-top');
-    const text = Array.from(chars)
-      .map((s) => s.textContent)
-      .join('')
-      .replace(/\u00A0/g, ' ');
-    expect(text).toBe('Contacta ahora');
+    expect(container.querySelector('.bg-\\[\\#353535\\]')).toBeInTheDocument();
   });
 
-  it('renders the title prop', () => {
-    const { container } = render(<CtaCodeComponent title="Pide cita ahora" />);
-    const chars = container.querySelectorAll('.char-top');
-    const text = Array.from(chars)
-      .map((s) => s.textContent)
-      .join('')
-      .replace(/\u00A0/g, ' ');
-    expect(text).toBe('Pide cita ahora');
+  it('renders two svg icons (default and hovered)', () => {
+    const { container } = render(<CtaCodeComponent />);
+    expect(container.querySelectorAll('svg').length).toBe(2);
   });
 
-  it('renders with default black variant when no variant is provided', () => {
-    const { container } = render(<CtaCodeComponent title="Test" />);
-    const boxes = container.querySelectorAll('.bg-\\[\\#353535\\]');
-    expect(boxes.length).toBeGreaterThan(0);
+  it('shows default icon and hides hovered icon before hover', () => {
+    const { container } = render(<CtaCodeComponent />);
+    const spans = container.querySelectorAll<HTMLSpanElement>('[style*="opacity"]');
+    expect(spans[0].style.opacity).toBe('1');
+    expect(spans[1].style.opacity).toBe('0');
   });
 
-  it('renders with light variant applying cream background', () => {
-    const { container } = render(<CtaCodeComponent title="Test" variant="light" />);
-    const boxes = container.querySelectorAll('.bg-\\[\\#F2EEE9\\]');
-    expect(boxes.length).toBeGreaterThan(0);
-  });
+  it('swaps icons on mouseenter and restores on mouseleave', () => {
+    const { container } = render(<CtaCodeComponent />);
+    const link = container.querySelector('a')!;
+    const spans = container.querySelectorAll<HTMLSpanElement>('[style*="opacity"]');
 
-  it('renders with white variant applying white background', () => {
-    const { container } = render(<CtaCodeComponent title="Test" variant="white" />);
-    const boxes = container.querySelectorAll('.bg-white');
-    expect(boxes.length).toBeGreaterThan(0);
-  });
+    fireEvent.mouseEnter(link);
+    expect(spans[0].style.opacity).toBe('0');
+    expect(spans[1].style.opacity).toBe('1');
 
-  it('renders the arrow icon svg element in the DOM', () => {
-    const { container } = render(<CtaCodeComponent title="Test" />);
-    expect(container.querySelector('svg')).toBeInTheDocument();
-  });
-
-  it('renders both char-top and char-bottom layers with matching character count', () => {
-    const title = 'Test';
-    const { container } = render(<CtaCodeComponent title={title} />);
-    const charsTop = container.querySelectorAll('.char-top');
-    const charsBottom = container.querySelectorAll('.char-bottom');
-    expect(charsTop.length).toBe(title.length);
-    expect(charsBottom.length).toBe(title.length);
-  });
-
-  it('renders text in uppercase via CSS class', () => {
-    const { container } = render(<CtaCodeComponent title="Test" />);
-    const span = container.querySelector('.uppercase');
-    expect(span).toBeInTheDocument();
+    fireEvent.mouseLeave(link);
+    expect(spans[0].style.opacity).toBe('1');
+    expect(spans[1].style.opacity).toBe('0');
   });
 });
