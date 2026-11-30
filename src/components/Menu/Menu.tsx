@@ -116,14 +116,14 @@ export const Menu = ({
         className="relative z-[2] flex w-full items-center justify-between px-[10px]"
         style={{
           maxWidth: `${navMaxWidth}px`,
-          paddingTop: scrolled ? '2px' : '8px',
-          paddingBottom: scrolled ? '2px' : '6px',
-          transition: 'padding 300ms ease-in-out',
+          paddingTop: scrolled ? '0px' : '8px',
+          paddingBottom: scrolled ? '0px' : '6px',
+          transition: 'padding 200ms ease-in-out',
         }}
       >
         <div
           style={{
-            transform: scrolled ? 'scale(0.65)' : 'scale(1)',
+            transform: scrolled ? 'scale(0.45)' : 'scale(1)',
             transformOrigin: 'left center',
             transition: 'transform 300ms ease-in-out',
           }}
