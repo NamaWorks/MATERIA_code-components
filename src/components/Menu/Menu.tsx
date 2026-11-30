@@ -123,9 +123,9 @@ export const Menu = ({
       >
         <div
           style={{
-            transform: scrolled ? 'scale(0.45)' : 'scale(1)',
-            transformOrigin: 'left center',
-            transition: 'transform 300ms ease-in-out',
+            height: scrolled ? '10px' : '34px',
+            overflow: 'hidden',
+            transition: 'height 300ms ease-in-out',
           }}
         >
           {logo}
