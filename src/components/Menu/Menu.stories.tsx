@@ -213,17 +213,17 @@ export const NoLogo: Story = {
 export const PageDemo: Story = {
   decorators: [
     (Story) => (
-      <div className="relative min-h-screen bg-[#1a1a1a]">
+      <div className="min-h-[300vh] bg-[#1a1a1a]">
         <Story />
-        {/* Page content below — verifies navbar overlays rather than pushes */}
+        {/* Scroll down to see the navbar shrink */}
         <img src="https://picsum.photos/seed/42/1400/800" alt="" className="w-full object-cover" />
         <div className="p-[40px] text-white">
           <h1 className="text-[48px] font-['Helveticaneue'] mb-[20px]">
-            Page content below navbar
+            Scroll down — navbar shrinks
           </h1>
           <p className="text-[16px] opacity-60">
-            The navbar is position: absolute so it overlays this content without pushing it down.
-            Hover over PROYECTOS or PRODUCTOS to verify the dropdown also overlays the image.
+            The navbar is position: fixed and reduces its height after 50px of scroll.
+            Hover over PROYECTOS or PRODUCTOS to verify dropdowns still work.
           </p>
           <div className="grid grid-cols-3 gap-[20px] mt-[40px]">
             {[1, 2, 3, 4, 5, 6].map((n) => (

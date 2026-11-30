@@ -21,6 +21,7 @@ export const Menu = ({
   navMaxWidth = 1512,
 }: MenuProps) => {
   const [openDropdown, setOpenDropdown] = useState<'products' | 'projects' | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const openRef = useRef<'products' | 'projects' | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout>>();
   const switchTimerRef = useRef<ReturnType<typeof setTimeout>>();
@@ -28,6 +29,12 @@ export const Menu = ({
   const navRef = useRef<HTMLElement>(null);
   const proyectasWrapperRef = useRef<HTMLDivElement>(null);
   const productosWrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const backdropBackground = navColor.startsWith('#')
     ? `${navColor}${Math.round((navOpacity / 100) * 255)
@@ -91,7 +98,7 @@ export const Menu = ({
   return (
     <nav
       ref={navRef}
-      className="absolute top-0 left-0 w-full z-50 flex items-center justify-center self-center overflow-visible"
+      className="fixed top-0 left-0 w-full z-50 flex items-center justify-center self-center overflow-visible"
     >
       {/* Background for the elements */}
       <div
@@ -106,10 +113,23 @@ export const Menu = ({
       {/* Navbar bar */}
       <div
         id="navbar__navigation"
-        className="relative z-[2] flex w-full items-center justify-between px-[10px] pt-[8px] pb-[6px]"
-        style={{ maxWidth: `${navMaxWidth}px` }}
+        className="relative z-[2] flex w-full items-center justify-between px-[10px]"
+        style={{
+          maxWidth: `${navMaxWidth}px`,
+          paddingTop: scrolled ? '2px' : '8px',
+          paddingBottom: scrolled ? '2px' : '6px',
+          transition: 'padding 300ms ease-in-out',
+        }}
       >
-        <div>{logo}</div>
+        <div
+          style={{
+            transform: scrolled ? 'scale(0.65)' : 'scale(1)',
+            transformOrigin: 'left center',
+            transition: 'transform 300ms ease-in-out',
+          }}
+        >
+          {logo}
+        </div>
         <DropdownContext.Provider value={openDropdown}>
           <div ref={navLinksRef} className="flex items-center gap-[60px]">
             {navLinks}
