@@ -125,7 +125,9 @@ export const Menu = ({
           style={{
             transform: scrolled ? 'scale(0.65)' : 'scale(1)',
             transformOrigin: 'left center',
-            transition: 'transform 300ms ease-in-out',
+            marginTop: scrolled ? '-6px' : '0px',
+            marginBottom: scrolled ? '-6px' : '0px',
+            transition: 'transform 300ms ease-in-out, margin 300ms ease-in-out',
           }}
         >
           {logo}
