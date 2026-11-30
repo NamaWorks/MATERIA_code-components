@@ -1,111 +1,118 @@
-// CTA prepared using code in order to add more dynamism and make it more appealing to the eye, making easier the attention grabbing function of it
-
-import { useRef, useEffect } from 'react';
-import gsap from 'gsap';
+import { useState } from 'react';
 
 export interface CtaCodeComponentProps {
   title?: string;
+  href?: string;
   variant?: 'black' | 'light' | 'white';
 }
 
-const ArrowIcon = ({ color }: { color: string }) => (
+const ArrowDefault = ({ color }: { color: string }) => (
   <svg
-    width="16"
-    height="11"
-    viewBox="0 0 16 11"
+    width="20"
+    height="20"
+    viewBox="0 0 20.4788 20.4788"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
+    style={{ display: 'block', transform: 'rotate(90deg)' }}
   >
     <path
-      d="M12.5714 0.571442L15.4286 3.42858L12.5714 6.28573"
+      d="M10.2394 14.6277V5.85107"
       stroke={color}
-      strokeWidth="1.14286"
+      strokeWidth="1.46277"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <path
-      d="M0.571428 10.2857V4.57145C0.571428 4.26834 0.691836 3.97765 0.906163 3.76332C1.12049 3.549 1.41118 3.42859 1.71429 3.42859H15.4286"
+      d="M8.04523 8.04523L10.2394 5.85107L12.4335 8.04523"
       stroke={color}
-      strokeWidth="1.14286"
+      strokeWidth="1.46277"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M19.7474 10.2394C19.7474 15.4905 15.4905 19.7474 10.2394 19.7474C4.98826 19.7474 0.731384 15.4905 0.731384 10.2394C0.731384 4.98826 4.98826 0.731384 10.2394 0.731384C15.4905 0.731384 19.7474 4.98826 19.7474 10.2394Z"
+      stroke={color}
+      strokeWidth="1.46277"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
   </svg>
 );
 
+const ArrowHovered = ({ color }: { color: string }) => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 20.4788 20.4788"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    style={{ display: 'block' }}
+  >
+    <path
+      d="M7.13638 13.3424L13.3424 7.13638M13.3424 10.2394L13.3424 7.13638L10.2394 7.13638M16.9625 16.9625C13.2494 20.6757 7.22931 20.6757 3.51621 16.9625C-0.196892 13.2494 -0.196891 7.22931 3.51621 3.51621C7.22931 -0.196892 13.2494 -0.196892 16.9625 3.51621C20.6757 7.22931 20.6757 13.2494 16.9625 16.9625Z"
+      stroke={color}
+      strokeWidth="1.46277"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeOpacity={0.7}
+    />
+  </svg>
+);
+
 export const CtaCodeComponent = ({
-  title = 'Contacta ahora',
+  title = 'EMPIEZA TU PROYECTO',
+  href = '#',
   variant = 'black',
 }: CtaCodeComponentProps) => {
-  //
+  const [hovered, setHovered] = useState(false);
+
   const isDark = variant === 'black';
   const bg = isDark ? 'bg-[#353535]' : variant === 'white' ? 'bg-white' : 'bg-[#F2EEE9]';
-  const textColor = isDark ? 'text-[#F2EEE9]' : 'text-[#0E0E0E]';
+  const textDefault = isDark ? 'rgba(242,238,233,1)' : 'rgba(14,14,14,1)';
+  const textHovered = isDark ? 'rgba(242,238,233,0.7)' : 'rgba(14,14,14,0.7)';
   const iconColor = isDark ? '#F2EEE9' : '#0E0E0E';
 
-  const wrapperRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const wrapper = wrapperRef.current;
-    if (!wrapper) return;
-
-    const charsTop = wrapper.querySelectorAll<HTMLSpanElement>('.char-top');
-    const charsBottom = wrapper.querySelectorAll<HTMLSpanElement>('.char-bottom');
-
-    gsap.set(charsBottom, { y: '150%' });
-
-    const tl = gsap.timeline({ paused: true });
-    tl.to(charsTop, { y: '-100%', duration: 0.3, ease: 'power2.inOut', stagger: 0.015 }, 0).to(
-      charsBottom,
-      { y: '0%', duration: 0.3, ease: 'power2.inOut', stagger: 0.015 },
-      0
-    );
-
-    const onEnter = () => tl.play();
-    const onLeave = () => tl.reverse();
-
-    wrapper.addEventListener('mouseenter', onEnter);
-    wrapper.addEventListener('mouseleave', onLeave);
-
-    return () => {
-      wrapper.removeEventListener('mouseenter', onEnter);
-      wrapper.removeEventListener('mouseleave', onLeave);
-      tl.kill();
-    };
-  }, [title]);
-
   return (
-    <div ref={wrapperRef} className="inline-flex items-center gap-[3px] cursor-pointer">
-      <div
-        className={`w-6 h-6 rounded-[1px] ${bg} flex items-center justify-center p-[2.29px] shrink-0`}
+    <a
+      href={href}
+      className={`flex items-center justify-between gap-[20px] px-[20px] py-[10px] ${bg} rounded-[3px] w-full cursor-pointer no-underline`}
+      style={{ minWidth: 'max-content' }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <span
+        className="font-['Helveticaneue'] text-[26px] font-normal whitespace-nowrap leading-normal"
+        style={{
+          color: hovered ? textHovered : textDefault,
+          transition: 'color 300ms ease',
+        }}
       >
-        <ArrowIcon color={iconColor} />
+        {title}
+      </span>
+      <div className="relative shrink-0 w-[20px] h-[20px]">
+        <span
+          style={{
+            position: 'absolute',
+            inset: 0,
+            opacity: hovered ? 0 : 1,
+            transition: 'opacity 300ms ease',
+          }}
+        >
+          <ArrowDefault color={iconColor} />
+        </span>
+        <span
+          style={{
+            position: 'absolute',
+            inset: 0,
+            opacity: hovered ? 1 : 0,
+            transition: 'opacity 300ms ease',
+          }}
+        >
+          <ArrowHovered color={iconColor} />
+        </span>
       </div>
-      <div className={`rounded-[1px] ${bg} flex items-center justify-center px-2 py-[6px]`}>
-        <div className="relative overflow-hidden">
-          <div className="flex">
-            {title.split('').map((char, i) => (
-              <span
-                key={`top-${i}`}
-                className={`char-top font-['Helveticaneue'] text-[14px] font-normal uppercase tracking-[0.02em] leading-none ${textColor} inline-block`}
-              >
-                {char === ' ' ? '\u00A0' : char}
-              </span>
-            ))}
-          </div>
-          <div className="absolute inset-0 flex">
-            {title.split('').map((char, i) => (
-              <span
-                key={`bottom-${i}`}
-                className={`char-bottom font-['Helveticaneue'] text-[14px] font-normal uppercase tracking-[0.02em] leading-none ${textColor} inline-block`}
-              >
-                {char === ' ' ? '\u00A0' : char}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+    </a>
   );
 };

@@ -1,4 +1,3 @@
-// CTA prepared using code in order to add more dynamism and make it more appealing to the eye, making easier the attention grabbing function of it
 // Prop types reference: https://developers.webflow.com/code-components/reference/prop-types
 
 import { declareComponent } from '@webflow/react';
@@ -8,15 +7,19 @@ import { CtaCodeComponent } from './CtaCodeComponent';
 export default declareComponent(CtaCodeComponent, {
   name: 'CtaCodeComponent',
   description:
-    'CTA prepared using code in order to add more dynamism and make it more appealing to the eye, making easier the attention grabbing function of it',
+    'Full-width CTA button. On hover: text dims to 70% opacity and icon switches from right-arrow to diagonal-arrow.',
   group: 'Components',
   options: {
-    ssr: true,
+    ssr: false,
   },
   props: {
     title: props.Text({
       name: 'Title',
-      defaultValue: 'Contacta ahora',
+      defaultValue: 'EMPIEZA TU PROYECTO',
+    }),
+    href: props.Text({
+      name: 'Href',
+      defaultValue: '#',
     }),
     variant: props.Variant({
       name: 'Variant',
