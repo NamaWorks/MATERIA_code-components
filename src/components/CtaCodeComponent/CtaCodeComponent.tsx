@@ -77,7 +77,7 @@ export const CtaCodeComponent = ({
   return (
     <a
       href={href}
-      className={`flex items-center justify-between gap-[20px] px-[20px] py-[10px] ${bg} rounded-[3px] w-full cursor-pointer no-underline`}
+      className={`flex items-center justify-between gap-[20px] px-[8px] py-[4px] ${bg} rounded-[3px] w-full cursor-pointer no-underline`}
       style={{ minWidth: 'max-content' }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
