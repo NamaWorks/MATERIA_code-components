@@ -83,7 +83,7 @@ export const CtaCodeComponent = ({
       onMouseLeave={() => setHovered(false)}
     >
       <span
-        className="font-['Helveticaneue'] text-[26px] font-normal whitespace-nowrap leading-normal"
+        className="font-['Helveticaneue'] text-[16px] font-normal uppercase tracking-[0.02em] leading-none whitespace-nowrap"
         style={{
           color: hovered ? textHovered : textDefault,
           transition: 'color 300ms ease',
